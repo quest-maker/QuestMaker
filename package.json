@@ -20,9 +20,9 @@
 		"fmt": "oxfmt --write src/",
 		"fmt:check": "oxfmt --check src/",
 		"check": "pnpm lint && pnpm fmt:check && pnpm lint:tooling",
-		"deploy": "pnpm run build && wrangler deploy",
-		"deploy:preview": "pnpm run build && wrangler preview",
-		"cf-typegen": "wrangler types",
+		"deploy": "cf deploy",
+		"deploy:preview": "cf previews deploy",
+		"cf-typegen": "cf workers types",
 		"builds:sync": "node scripts/workers-builds.mjs"
 	},
 	"dependencies": {

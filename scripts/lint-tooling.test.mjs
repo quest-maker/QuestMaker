@@ -18,7 +18,7 @@ function workspace(run) {
       copyFileSync(join(root, file), join(cwd, file))
     }
     symlinkSync(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir')
-    put(cwd, 'worker.d.ts', 'worker-configuration.d.ts')
+    put(cwd, 'worker.d.ts', '.cloudflare/types/index.d.ts')
     run(cwd)
   } finally {
     rmSync(cwd, { recursive: true, force: true })
@@ -81,7 +81,7 @@ test('generated files stay outside lint while their types remain available', () 
   put(cwd, 'generated-consumer.ts')
   const files = command(cwd, 'oxlint', ['--debug', 'files'])
   assert.equal(files.status, 0, files.output)
-  assert.doesNotMatch(files.output, /routeTree\.gen\.ts|worker-configuration\.d\.ts/)
+  assert.doesNotMatch(files.output, /routeTree\.gen\.ts|\.cloudflare/)
   const result = script(cwd, 'lint')
   assert.equal(result.status, 0, result.output)
   const compiler = command(cwd, 'tsc', ['--noEmit', '-p', 'tsconfig.json'])
@@ -117,7 +117,7 @@ test('build outputs and tool directories cannot expand compiler roots', () => wo
   const before = selected()
   assert.ok(before.includes('./vite.config.ts'))
   assert.ok(before.includes('./src/generated-consumer.ts'))
-  for (const directory of ['dist', 'dist-ssr', '.wrangler', '.tanstack', '.output', '.nitro', '.vinxi', '.claude', '.codex', '.cursor', '.devcontainer', 'scripts', 'tools']) {
+  for (const directory of ['dist', 'dist-ssr', '.wrangler', '.cloudflare', '.tanstack', '.output', '.nitro', '.vinxi', '.claude', '.codex', '.cursor', '.devcontainer', 'scripts', 'tools']) {
     put(cwd, 'compiler.ts', `${directory}/sentinel.ts`)
   }
   assert.deepEqual(selected(), before)
