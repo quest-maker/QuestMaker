@@ -1,5 +1,0 @@
-# cp .envrc.sample .envrc して値を入れ、direnv allow する。.envrc は git に入れない。
-export TF_VAR_cloudflare_account_id=""
-# ユーザー所有の token（My Profile > API Tokens）。
-# 権限: Account / Workers Builds Configuration / Edit、Account / Workers Scripts / Read
-export TF_VAR_cloudflare_api_token=""
