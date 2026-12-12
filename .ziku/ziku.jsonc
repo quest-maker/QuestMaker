@@ -52,7 +52,6 @@
     ".claude/rules/agent-work-discipline.md",
     ".claude/rules/pr-writing-style.md",
     ".claude/rules/template-sync-boundary.md",
-    ".claude/skills/functional-ddd/SKILL.md",
     ".codex/config.toml",
     ".codex/hooks.json",
     ".codex/run-shared-hook.sh",
@@ -63,7 +62,6 @@
     ".devcontainer/setup-*.ts",
     ".devcontainer/test-*.ts",
     ".claude/hooks/record-pr-review.ts",
-    ".claude/hooks/require-pr-self-review.ts",
     ".codex/run-shared-hook.ts",
     "scripts/docs-lifecycle.ts",
     "scripts/lib/docs-lifecycle",
@@ -73,6 +71,11 @@
     ".cursor/run-shared-hook.ts",
     ".cursor/rules/*.mdc",
     "scripts/generate-agent-adapters.ts",
-    ".claude/guides/tools/cursor.md"
+    ".claude/guides/tools/cursor.md",
+    ".claude/skills/rethink-before-asking",
+    ".claude/skills/design-improvement",
+    ".claude/guides/tools/cloud-review.md",
+    ".codex/cloud-pr-feedback.cjs",
+    ".codex/create-reviewed-pr.cjs"
   ]
 }
