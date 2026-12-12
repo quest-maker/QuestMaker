@@ -1,0 +1,11 @@
+{
+  "worker": "questmaker",
+  "settings": {
+    "production_settings": {
+      "deploy_command": "pnpm run deploy"
+    },
+    "previews_base_config": {
+      "deploy_command": "pnpm run deploy:preview"
+    }
+  }
+}
