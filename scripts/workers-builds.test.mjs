@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { diff, pickTag, unwrap } from "./workers-builds.mjs";
+import { confirm, diff, pickTag, unwrap } from "./workers-builds.mjs";
 
 test("unwrap は envelope でも中身でも中身を返す", () => {
   assert.deepEqual(unwrap({ success: true, result: { a: 1 } }), { a: 1 });
@@ -50,4 +50,11 @@ test("workers-builds.json のコマンドは package.json の script を指す",
     const name = section.deploy_command.replace(/^pnpm run /, "");
     assert.ok(scripts[name], `package.json に ${name} が無い`);
   }
+});
+
+test("confirm は空の入力では決めず、y か n まで聞き直す", async () => {
+  const answers = ["", "maybe", "Y"];
+  assert.equal(await confirm("?", async () => answers.shift()), true);
+  assert.deepEqual(answers, []);
+  assert.equal(await confirm("?", async () => "no"), false);
 });

@@ -57,10 +57,20 @@ function cf(args) {
   return unwrap(JSON.parse(out));
 }
 
-async function confirm(question) {
+/** y か n をはっきり受け取るまで聞き直す。前のコマンドの途中で押した Enter が残っていても、それで決めない。 */
+export async function confirm(question, ask) {
+  for (;;) {
+    const answer = (await ask(question)).trim().toLowerCase();
+    if (answer === "y" || answer === "yes") return true;
+    if (answer === "n" || answer === "no") return false;
+    console.log("y か n を入れてください。");
+  }
+}
+
+async function askTty(question) {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    return /^y(es)?$/i.test((await rl.question(question)).trim());
+    return await confirm(question, (q) => rl.question(q));
   } finally {
     rl.close();
   }
@@ -85,10 +95,13 @@ async function main(argv) {
   if (check) return 1;
   if (!yes) {
     if (!process.stdin.isTTY) {
-      console.error("確認できないので止めた。反映するなら --yes を付ける。");
+      console.error("端末でないので確認できず、反映しなかった。反映するなら --yes を付ける。");
       return 1;
     }
-    if (!(await confirm("この差分を反映しますか？ [y/N] "))) return 1;
+    if (!(await askTty("この差分を反映しますか？ [y/n] "))) {
+      console.log("反映しなかった。");
+      return 1;
+    }
   }
 
   // 既存の Preview にも同じ設定を当てる（当てないと、今あるブランチの Preview は古いコマンドのまま）。
