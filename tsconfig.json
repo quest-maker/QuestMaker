@@ -1,5 +1,5 @@
 {
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", ".cloudflare/types"],
   "exclude": ["node_modules", ".claude", ".codex", ".cursor", ".devcontainer", "scripts", "tools", "dist", "dist-ssr", ".wrangler", ".tanstack", ".output", ".nitro", ".vinxi"],
   "compilerOptions": {
     "target": "ES2022",
@@ -10,7 +10,6 @@
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": [
-        "./worker-configuration.d.ts",
         "node",
         "vite/client"
     ],
