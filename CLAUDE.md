@@ -78,7 +78,7 @@ UI プリミティブは `src/components/ui/` に集約（`arrow.tsx` 矢印ア�
 
 Vite が TanStack Start プラグイン + Cloudflare プラグインでクライアント用と SSR 用のバンドルをビルドし、Wrangler が Cloudflare Workers にデプロイする。`vite.config.ts` のプラグイン順序に依存関係がある。
 
-本番デプロイは Cloudflare Workers Builds（ダッシュボードの Git 連携）が main への push を受けて行う。`pnpm run deploy` は手元から直接デプロイするための手段で、通常の反映には使わない。Workers Builds は GitHub 側に `Workers Builds: questmaker` のチェックを残すので、main のコミットにこのチェックが付いていなければデプロイが走っていない。
+本番デプロイは Cloudflare Workers Builds（ダッシュボードの Git 連携）が main への push を受けて行う。Workers Builds は本番で `pnpm run deploy` を、main 以外のブランチのプレビューで `pnpm run deploy:preview` を呼ぶ（この設定は `infra/tofu/` が持つ）。デプロイの中身を変えるときは、この 2 つの script を変える。手元から `pnpm run deploy` を直接使うのは、通常の反映ではない。Workers Builds は GitHub 側に `Workers Builds: questmaker` のチェックを残すので、main のコミットにこのチェックが付いていなければデプロイが走っていない。
 
 ### パスエイリアス
 

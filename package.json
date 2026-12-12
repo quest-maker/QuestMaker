@@ -21,6 +21,7 @@
 		"fmt:check": "oxfmt --check src/",
 		"check": "pnpm lint && pnpm fmt:check && pnpm lint:tooling",
 		"deploy": "pnpm run build && wrangler deploy",
+		"deploy:preview": "pnpm run build && wrangler preview",
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {

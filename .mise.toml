@@ -5,6 +5,8 @@ node = ["22", "24"]
 python = "3.14"
 pnpm = "10"
 jj = "latest"
+# infra/tofu の Workers Builds の設定に使う。
+opentofu = "latest"
 
 [tasks.chromium-path]
 run = "ls ~/.cache/ms-playwright/chromium-*/chrome-linux/chrome | head -1"

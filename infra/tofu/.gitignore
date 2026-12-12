@@ -1,0 +1,7 @@
+.terraform/
+.envrc
+*.tfplan
+# state は commit しない。持っているのはデプロイとプレビューのコマンドだけで、失っても次の apply が
+# 同じ値を PATCH し直すだけなので、暗号化と鍵の管理をしてまで共有する価値がない。
+*.tfstate
+*.tfstate.*
