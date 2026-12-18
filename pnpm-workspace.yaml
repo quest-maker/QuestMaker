@@ -1,9 +1,10 @@
 # Supply-chain hardening: a freshly published (possibly compromised) version is not
 # resolved until it has been public for 3 days (value in minutes).
 minimumReleaseAge: 4320
-# TypeScript itself (the compiler and its per-platform binary packages, both published
-# by Microsoft) is exempt from that wait, so a new TypeScript release can be taken early.
-# Remove these entries once the TypeScript version in the lockfile is over 3 days old.
+# TypeScript itself (the compiler and its per-platform binary packages) is exempted
+# from that wait for now, to take TypeScript 7.1.2 before it is 3 days old.
+# Remove these entries once the locked TypeScript version is over 3 days old
+# (tracked in Linear TKT-342).
 minimumReleaseAgeExclude:
   - typescript
   - '@typescript/typescript-*'
